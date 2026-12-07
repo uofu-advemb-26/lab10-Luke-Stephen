@@ -30,9 +30,26 @@ void blink_task(__unused void *params) {
     }
 }
 
+void blinkActualLED(__unused void *params) {
+    while(1) {
+
+        // Blink
+        sleep_ms
+
+        // uint32_t k;
+        // for (int i = 0; i < 30) {
+        //     uint32_t j = 0;
+        //     j = ((~j >> i) + 1) * 27644437;
+        //     k = j;
+        // }
+    }
+}
+
 void main_task(__unused void *params) {
     xTaskCreate(blink_task, "BlinkThread",
                 BLINK_TASK_STACK_SIZE, NULL, BLINK_TASK_PRIORITY, NULL);
+    xTaskCreate(blinkActualLED, "BlinkThread",
+                BLINK_TASK_STACK_SIZE, NULL, BLINK_TASK_PRIORITY, NULL)
     char c;
     while(c = getchar()) {
         if (c <= 'z' && c >= 'a') putchar(c - 32);
