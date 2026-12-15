@@ -33,6 +33,16 @@ else()
     set(UNITY_PATH lib/unity)
 endif()
 
+if (DEFINED PICO_EXTRAS_PATH)
+# Already defined, e.g. -D flag
+elseif(DEFINED ENV{PICO_EXTRAS_PATH})
+# Defined in an environment variable
+    set(PICO_EXTRAS_PATH $ENV{PICO_EXTRAS_PATH})
+else()
+# Default to the submodule (absolute, since the import script resolves relative to the build dir)
+    set(PICO_EXTRAS_PATH ${CMAKE_CURRENT_LIST_DIR}/lib/pico-extras)
+endif()
+
 if(DEFINED ENV{OPENOCD_PATH})
     set(OPENOCD_PATH $ENV{OPENOCD_PATH})
 endif()
@@ -49,6 +59,9 @@ set(PICO_BOARD pico_w CACHE STRING "Board type")
 
 # This imports the Pico SDK (must be included before the project)
 include(${PICO_SDK_PATH}/pico_sdk_init.cmake)
+
+# This imports pico-extras (for pico_sleep). Must be included before project().
+include(${PICO_EXTRAS_PATH}/external/pico_extras_import.cmake)
 
 # This imports the library configuration for FreeRTOS
 include(${FREERTOS_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
